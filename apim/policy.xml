@@ -1,0 +1,15 @@
+<!-- APIM na frente do BFF: o agente só faz GET -->
+<policies>
+  <inbound>
+    <base />
+    <choose>
+      <when condition="@(context.Request.Method != &quot;GET&quot;)">
+        <return-response><set-status code="405" reason="Somente leitura" /></return-response>
+      </when>
+    </choose>
+    <rate-limit calls="30" renewal-period="60" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>
